@@ -18,18 +18,18 @@ You will also need to have Adafruit SAM board support installed. If you do not a
 
 You will need several libraries installed. Most of them, we will install from the Arduino Library Manager. 
 
-* Adafruit GFX Library
-* Adafruit BusIO
-* Adafruit MCP23008 Library
-* Adafruit EPD
-* Adafruit SPIFlash
-* SDFat - Adafruit Fork
-* arduino-menusystem (optional, needed for MVBook at the end)
+* **Adafruit GFX Library**
+* **Adafruit BusIO**
+* **Adafruit MCP23008 Library**
+* **Adafruit EPD**
+* **Adafruit SPIFlash**
+* **SDFat - Adafruit Fork**
+* **arduino-menusystem** (optional, needed for MVBook at the end)
 
 Finally, you will need to install the following two libraries by copying them to your Arduino libraries folder: 
 
-* [The Open Book](https://github.com/joeycastillo/The-Open-Book) ([direct download link](https://github.com/joeycastillo/The-Open-Book/archive/master.zip))
-* [Babel](https://github.com/joeycastillo/babel) ([direct download link](https://github.com/joeycastillo/babel/archive/master.zip))
+* **[The Open Book](https://github.com/joeycastillo/The-Open-Book)** ([direct download link](https://github.com/joeycastillo/The-Open-Book/archive/master.zip))
+* **[Babel](https://github.com/joeycastillo/babel)** ([direct download link](https://github.com/joeycastillo/babel/archive/master.zip))
 
 You can either use git to clone these repositories in your Arduino libraries folder, or download the zip files and move the unzipped folders to the libraries folder. Note that the zip files may unzip as folders named "The-Open-Book-master" or "babel-master"; rename them to remove the "-master", so they are named "The-Open-Book" and "babel", and copy them to the libraries folder.
 
