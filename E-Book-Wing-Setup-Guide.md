@@ -85,7 +85,7 @@ If the image verifies, you're done! You can delete the babel.bin file from the S
 
 ## Troubleshooting
 
-* If the verification fails a few pages in, return to step 1 and try the whole process again. 
+* If the verification fails a few pages in, return to step 1 and try the whole process again. Also, if you have just gotten done soldering the chip, wait until it cools down completely; I've experienced errors when I tried to flash the Babel image right after pulling the board from the oven.
 * If the process fails more than three times, try using a different brand of MicroSD card; I have had issues with off-brand cards, but no problems at all with Sandisk cards.
 * If the Flash size appears as 0, and writing fails, double check the placement of the Flash chip. The dot indicating pin 1 position should be at the bottom left. If it is not, you can remove this chip this using hot air and tweezers, and re-place it correctly.
 * If you get the message "Card failed, or not present", double check the connections of the MicroSD socket.
