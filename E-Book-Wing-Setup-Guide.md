@@ -37,7 +37,9 @@ When you have all of these libraries installed, restart the Arduino IDE.
 
 # Testing the Screen
 
-The first sketch will validate that the screen is working. 
+The first sketch will validate that the screen is working. Before beginning this test, double check the fine-pitched flex connector at the top right of the board. Inspect it for any bridged pins. If you see any bridged pins, separate them by applying flux and dragging your (clean) soldering iron away from the bridged spot.
+
+When you are ready to test the screen:
 
 1. Go to File -> Examples -> Open Book and load the `Open_Book_Screen_Test` sketch.
 1. Plug the Feather M4 in to the back of the E-Book Wing board using the headers. Make sure that the Feather is oriented so that long and the short row of headers match up with the long and short socket header on the board. 
