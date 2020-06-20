@@ -48,7 +48,7 @@ This guide aims to walk you through each of the systems and even each of the com
 
 # Board Setup
 
-The Open Book comes to you as a bare PCB. Coaxing life into this inanimate sheet of copper and fiberglass will require that you solder dozens of small parts onto the board. The vast majority of those parts are surface mount technology, or SMT. If you have assembled surface mount boards before, no problem! Use whatever method makes the most sense for you. If you have not, there are several strategies that I have used to assemble surface mount boards; I'll outline them here, so you can choose one that you're most comfortable with. 
+The Open Book comes to you as a bare PCB. Coaxing life into this inanimate sheet of copper and fiberglass will require that you solder dozens of small parts onto the board. The vast majority of those parts are surface mount technology, or SMT. If you have assembled surface mount boards before, no problem! Use whatever method makes the most sense for you. If you have not, there are several strategies that I have used to assemble the Open Book; I'll outline them here, so you can choose one that you're most comfortable with. 
 
 First off, you can solder this board together using a fine-tipped soldering iron and either solder paste or thin solder. [Collin Cunningham of Adafruit has an excellent video on the topic](https://www.youtube.com/watch?v=QzoPxvIM2qE); that video covers soldering all of the kinds of devices you'll find on the Open Book board. You'll need the following tools on hand: 
 
@@ -123,7 +123,7 @@ When you have all of these libraries installed, restart the Arduino IDE.
 
 ## Flashing the Bootloader
 
-The SAM D51 you soldered onto this board is, as you read this, blank; there's no code running on it. Eventually, we want to be able to plug it in with USB and get code on it that way, but there's one stop on the way before we can do that, and that's burning the bootloader. The bootloader is a small program that resides right at the beginning of the SAM D51's Flash memory; it's the first piece of code that runs when powered up. 
+The SAM D51 you soldered onto this board is, as you read this, blank; there's no code running on it. Eventually, we want to be able to plug it in with USB and get code on it that way, but there's one stop on the way to that, and that's burning the bootloader. The bootloader is a small program that resides right at the beginning of the SAM D51's Flash memory; it's the first piece of code that runs when powered up. 
 
 We are going to install a program called the UF2 bootloader, from Adafruit and Microsoft. It uses the SAM D51's native USB interface to offer two different ways to get code onto the chip: USB serial emulation, which lets you upload code from Arduino, and USB mass storage, which lets you write a UF2 file by dragging it onto the board like a thumb drive.
 
@@ -168,11 +168,11 @@ After the board test is done, you will get a report about what passed and failed
 
 Depending on what failed its test, some suggestions: 
 
-* In general, double check all the pins of the SAM D51; make sure none are either bridged to a neighboring pin, or not connected with solder. If you see a joint that is not connected, unplug the device, re-solder the pin and try again. Otherwise: 
+* In general, double check all the pins of the SAM D51; make sure none are either bridged to a neighboring pin, or not connected with solder. If you see a joint that is not connected, unplug the Open Book, re-solder the pin and try again. Otherwise: 
 * Buttons: double check the placement of the shift register U5. You should have either a beveled edge along the top of the chip, a notch on the right side, or a dot at the top right indicating pin 1.
 * SD Card: If you get the message "Card failed, or not present", double check the connections of the MicroSD socket.
 * Babel or QSPI Flash Chip: If either fails to be recognized, check the placement of U6 or U4, respectively. In both cases, the dot indicating pin 1 position should be at the top right. If it is not, you can remove this chip this using hot air and tweezers, and re-place it correctly
-* Mic Preamp: double check the placement of U7. The dot on this one is tiny, but it should be on the top right. 
+* Mic Preamp: double check the placement of U7. The dot on this one is tiny, but it should be on the top right. Also make sure that none of the pins are bridged; this component has a finer pitch than some of the others.
 
 ## Burning Font Data
 
@@ -255,7 +255,7 @@ Q1 is a DMG341 P-channel enhancement mode MOSFET. The battery (VBAT) is connecte
 
 That's pretty good, but we need some help at the gate. When we aren't plugged in to USB, the gate isn't at 0 volts, it's floating. So R2 helps out, pulling the gate low when VBUS is disconnected. Now we know that the gate is at 0V when we're not plugged in, and at just about 5V when we are. 
 
-At this point, we have the USB voltage switching the battery on and off, but no current flowing from VBUS to VHI. That's where D1, an MBR120 Schottky power diode, completes the triumvirate of power. It allows current to flow from VBUS to VHI, while preventing any current from going the other way. 
+At this point, we have the USB voltage switching the battery on and off, but no current flowing from VBUS to V+. That's where D1, an MBR120 Schottky power diode, completes the triumvirate of power. It allows current to flow from VBUS to V+, while preventing any current from going the other way. 
 
 (You may have noticed R10 and an LED in this block. We'll get to those in a bit; aesthetically, they belonged there, but there wasn't room for a dotted line to declare them a separate block.) 
 
@@ -304,7 +304,7 @@ The last bit is parts R27 and C36, an RC filter that has to do with the USB cabl
 
 ## Enable Switch
 
-This is going to be a short section. The enable switch is a single-pole, single-throw switch that connects the voltage regulator's EN pin to either ground on one side, or nothing at all on the other. When connected to the 'nothing' side, the EN pin is still pulled up to VHI by R1, so the regulator is on, supplying 3.3 volts to the board. When EN is switched to ground, the 3.3 volt regulator will shut down, de-powering just about everything on the board. 
+This is going to be a short section. The enable switch is a single-pole, single-throw switch that connects the voltage regulator's EN pin to either ground on one side, or nothing at all on the other. When connected to the 'nothing' side, the EN pin is still pulled up to V+ by R1, so the regulator is on, supplying 3.3 volts to the board. When EN is switched to ground, the 3.3 volt regulator will shut down, de-powering just about everything on the board. 
 
 There are two exceptions. First, the battery charging circuit will continue to run, if plugged in to USB power. Second: both the VBAT and VBUS pins will continue to provide power to any attached FeatherWings, unless they have additional circuitry to switch them off. 
 
@@ -354,7 +354,7 @@ The last peripheral to mention is SERCOM, but it's versatile enough, and our use
 
 The SERCOM peripheral is a sort of a polyglot. Where the USB peripheral could only speak USB and the QSPI peripheral could only speak QSPI, the SERCOM peripheral can talk to several different kinds of devices with many different parameters. It also helps that there are five of them on our SAMD51 J variant. In the end, we use four, speaking three different protocols: 
 
-The Serial Peripheral Interface, or SPI, is a one- or two-way communication interface that requires one wire to act as a clock (SCK), and one or both of the following two wires: Main Out Secondary In (MOSI) which the microcontroller uses to talk to a peripheral, and Main In Secondary Out (MOSI) which a peripheral uses to talk back to the microcontroller.
+The Serial Peripheral Interface, or SPI, is a one- or two-way communication interface that requires one wire to act as a clock (SCK), and one or both of the following two wires: Main Out Secondary In (MOSI) which the microcontroller uses to talk to a peripheral, and Main In Secondary Out (MISO) which a peripheral uses to talk back to the microcontroller.
 
 * SERCOM1 is a two-way SPI bus, the board's main SPI interface. Both the Babel flash chip and the MicroSD card are connected to this interface, and it is shared with the Feather header's SCK, MOSI and MISO pins. 
 * SERCOM4 is a one-way SPI bus (it only has a MOSI line, no MISO) connected to the e-paper display. The microcontroller uses this interface (along with some other GPIO signals) to communicate with the e-paper display. 
@@ -406,7 +406,6 @@ With all that as background, here are all the peripherals and the pins they are 
 |          **4** | PA14     | 31           | SD Chip Select (SDCS)   |                                                       |
 |          **5** | PA16     | 35           | Feather Pin 5           |                                                       |
 |          **6** | PA18     | 37           | Feather Pin 6           |                                                       |
-|          **7** | PB14     | 27           | Button Clock            |                                                       |
 |          **8** | PA15     | 32           | Neopixel                |                                                       |
 |          **9** | PA19     | 38           | Feather Pin 9           |                                                       |
 |         **10** | PA20     | 41           | Feather Pin 10          |                                                       |
@@ -438,6 +437,7 @@ With all that as background, here are all the peripherals and the pins they are 
 |         **49** | PB30     | 59           | Button Data             |                                                       |
 |         **51** | PA27     | 51           | Lock button             | Active low; requires internal pull-up                 |
 |         **52** | PB06     | 9            | Babel Chip Select (BCS) |                                                       |
+|         **53** | PB14     | 27           | Button Clock            |                                                       |
 |         **A0** | PA02     | 3            | Headphone Right         | Shared with Feather header; aka digital pin 14        |
 |         **A1** | PA05     | 14           | Headphone Left          | Shared with Feather header; aka digital pin 15        |
 |         **A2** | PB08     | 11           | Feather pin A2          | aka digital pin 16                                    |
@@ -448,7 +448,7 @@ With all that as background, here are all the peripherals and the pins they are 
 |         **A7** | PB04     | 5            | Raw mic input           | aka digital pin 21                                    |
 |         **A8** | PB03     | 64           | STEMMA port A8          | aka digital pin 2 / digital pin 22                    |
 |         **A9** | PB02     | 63           | STEMMA port A9          | aka digital pin 3 / digital pin 23                    |
-|        **A10** | PA07     | 16           | Amplified mic input     | aka digital pin 21                                    |
+|        **A10** | PA07     | 16           | Amplified mic input     | aka digital pin 54                                    |
 |        **A11** | PB00     | 61           | VBUS monitor            | aka digital pin 50                                    |
 |          **-** | PA30     | 57           | SWCLK                   | Debug port; not available in Arduino or CircuitPython |
 |          **-** | PA31     | 58           | SWDIO                   | Debug port; not available in Arduino or CircuitPython |
