@@ -59,7 +59,7 @@ It's tough to know exactly what to put in this list, because there are many diff
 
 ## BOM Notes
 
-With the exception of the e-paper display, you can for the most part just go to [the Open Book's Kitspace page](https://kitspace.org/boards/github.com/joeycastillo/the-open-book/) and 1-click order the parts you need from Digikey. But there are a couple of parts that you can swap out to either save a few bucks or gain a bit of extra functionality:
+With the exception of the e-paper display, you can for the most part just go to [the Open Book's Kitspace page](https://kitspace.org/boards/github.com/joeycastillo/the-open-book/open-book/) and 1-click order the parts you need from Digikey. But there are a couple of parts that you can swap out to either save a few bucks or gain a bit of extra functionality:
 
 * The MicroSD slot in the 1-click BOM lacks card detect pins, so you won't get that functionality from it. [Adafruit sells a better one](https://adafru.it/1660) that uses the same footprint and does have card detect. It's also slightly cheaper.
 * The Feather connectors on the BOM are rather ludicrously expensive; one of them alone costs more than the SAM D51 microcontroller on the board! I have taken to ordering [two of these 2x20 surface mount headers](https://adafru.it/2187) and cutting them down to size, which saves $4 per board.
